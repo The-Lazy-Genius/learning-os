@@ -619,7 +619,9 @@ function AnswerBot({ q, base, reload }: { q: Q; base: string; reload: () => Prom
   const [ask, setAsk] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), [q.chat.length]);
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [q.chat.length]);
   const send = async (text: string) => {
     if (!text.trim()) return;
     setBusy(true);
