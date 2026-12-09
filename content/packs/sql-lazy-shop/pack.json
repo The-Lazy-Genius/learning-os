@@ -1,0 +1,467 @@
+{
+  "id": "sql-lazy-shop",
+  "title": "SQL basics",
+  "subtitle": "Query a small online shop",
+  "description": "Write real SQL against a shop database: filter, sort, count, group and join. No experience needed.",
+  "dataset": "dataset.sql",
+  "tables": {
+    "customers": "People who shop",
+    "orders": "One row per checkout",
+    "order_items": "What was inside each order",
+    "products": "Things the shop sells"
+  },
+  "skills": [
+    {
+      "id": "filter",
+      "label": "Filter rows (WHERE)",
+      "concept": "WHERE keeps only the rows that match a condition. Text goes in single quotes. Combine conditions with AND / OR, and use brackets when you mix them.",
+      "example": "-- (made-up library tables)\nSELECT title, year FROM books\nWHERE genre = 'Sci-fi' AND (year < 1990 OR pages > 500);"
+    },
+    {
+      "id": "sort",
+      "label": "Sort + limit (ORDER BY)",
+      "concept": "ORDER BY sorts rows (ASC = smallest first, DESC = biggest first). LIMIT n keeps the first n rows; OFFSET n skips the first n.",
+      "example": "-- (made-up library tables)\nSELECT title, pages FROM books\nORDER BY pages DESC\nLIMIT 2 OFFSET 1;"
+    },
+    {
+      "id": "aggregate",
+      "label": "Count / sum / average",
+      "concept": "COUNT, SUM, AVG, MIN and MAX squash many rows into one number. They work on whatever rows are left after WHERE. COUNT(DISTINCT x) counts different values only.",
+      "example": "-- (made-up library tables)\nSELECT AVG(pages) FROM books WHERE genre = 'Poetry';"
+    },
+    {
+      "id": "group",
+      "label": "Group (GROUP BY)",
+      "concept": "GROUP BY makes one bucket per distinct value; COUNT/SUM/AVG/MAX then work inside each bucket. Put the grouped column in SELECT too.",
+      "example": "-- (made-up library tables)\nSELECT genre, COUNT(*), MAX(pages)\nFROM books\nGROUP BY genre;"
+    },
+    {
+      "id": "join",
+      "label": "Join tables",
+      "concept": "JOIN glues two tables row by row; ON says which columns match (usually an id pointing to another table's id). Chain JOINs to reach a third table. DISTINCT removes duplicate rows.",
+      "example": "-- (made-up library tables)\nSELECT books.title, authors.name\nFROM books\nJOIN authors ON authors.id = books.author_id\nWHERE authors.country = 'India';"
+    },
+    {
+      "id": "join_group",
+      "label": "Join + group + HAVING",
+      "concept": "Join first, then GROUP BY. WHERE filters rows before grouping; HAVING filters whole groups after. Dates written YYYY-MM-DD compare like text.",
+      "example": "-- (made-up library tables)\nSELECT members.name, COUNT(*)\nFROM loans JOIN members ON members.id = loans.member_id\nWHERE loans.loan_date >= '2026-01-01'\nGROUP BY members.id, members.name\nHAVING COUNT(*) >= 4;"
+    }
+  ],
+  "questions": [
+    {
+      "id": "filter-1",
+      "skill": "filter",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Bangalore customers",
+      "prompt": "List the name and city of every customer who lives in Bangalore.",
+      "solution": "SELECT name, city FROM customers WHERE city = 'Bangalore';",
+      "level": 1,
+      "nudge": "Everything is in the customers table. You want two of its columns, and only some of its rows.",
+      "skeleton": "SELECT ____, ____\nFROM customers\nWHERE ____ = '____';"
+    },
+    {
+      "id": "filter-2",
+      "skill": "filter",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Pending orders",
+      "prompt": "Show the id and order_date of every order whose status is 'pending'.",
+      "solution": "SELECT id, order_date FROM orders WHERE status = 'pending';",
+      "level": 1,
+      "nudge": "Look in the orders table. The status column tells you which ones are pending.",
+      "skeleton": "SELECT id, ____\nFROM orders\nWHERE status = '____';"
+    },
+    {
+      "id": "filter-3",
+      "skill": "filter",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Cheap books",
+      "prompt": "List the name and price of every product in the 'Books' category that costs less than 600.",
+      "solution": "SELECT name, price FROM products WHERE category = 'Books' AND price < 600;",
+      "level": 2,
+      "nudge": "Two conditions on the products table must both be true: the category, and the price.",
+      "skeleton": "SELECT name, price\nFROM products\nWHERE category = '____' ____ price < ____;"
+    },
+    {
+      "id": "filter-4",
+      "skill": "filter",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Metro sign-ups in 2026",
+      "prompt": "List the name, city and signup_date of customers from Mumbai or Delhi who signed up on or after 2026-01-01.",
+      "solution": "SELECT name, city, signup_date FROM customers WHERE (city = 'Mumbai' OR city = 'Delhi') AND signup_date >= '2026-01-01';",
+      "level": 3,
+      "nudge": "Either city is fine, but the date rule applies to both. Mixing OR and AND needs brackets.",
+      "skeleton": "SELECT name, city, signup_date\nFROM customers\nWHERE (city = '____' OR city = '____')\n  AND signup_date >= '____';"
+    },
+    {
+      "id": "filter-A",
+      "skill": "filter",
+      "phase": "test",
+      "type": "sql",
+      "title": "Electronics",
+      "prompt": "List the name and price of every product in the 'Electronics' category.",
+      "solution": "SELECT name, price FROM products WHERE category = 'Electronics';",
+      "form": "A"
+    },
+    {
+      "id": "filter-B",
+      "skill": "filter",
+      "phase": "test",
+      "type": "sql",
+      "title": "Shipped orders",
+      "prompt": "Show the id and order_date of every order whose status is 'shipped'.",
+      "solution": "SELECT id, order_date FROM orders WHERE status = 'shipped';",
+      "form": "B"
+    },
+    {
+      "id": "sort-1",
+      "skill": "sort",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Top 5 priciest",
+      "prompt": "Show the 5 most expensive products: name and price, most expensive first.",
+      "solution": "SELECT name, price FROM products ORDER BY price DESC LIMIT 5;",
+      "ordered": true,
+      "level": 1,
+      "nudge": "One table: products. Put rows in price order, then keep only the first few.",
+      "skeleton": "SELECT name, price\nFROM products\nORDER BY ____ ____\nLIMIT ____;"
+    },
+    {
+      "id": "sort-2",
+      "skill": "sort",
+      "phase": "practice",
+      "type": "sql",
+      "title": "4 cheapest",
+      "prompt": "Show the 4 cheapest products: name and price, cheapest first.",
+      "solution": "SELECT name, price FROM products ORDER BY price ASC LIMIT 4;",
+      "ordered": true,
+      "level": 1,
+      "nudge": "Same idea as finding the most expensive, but the other direction.",
+      "skeleton": "SELECT name, price\nFROM products\nORDER BY price ____\nLIMIT ____;"
+    },
+    {
+      "id": "sort-3",
+      "skill": "sort",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Priciest electronics",
+      "prompt": "Show the 3 most expensive products in the 'Electronics' category: name and price, most expensive first.",
+      "solution": "SELECT name, price FROM products WHERE category = 'Electronics' ORDER BY price DESC LIMIT 3;",
+      "ordered": true,
+      "level": 2,
+      "nudge": "Filter to one category first, then sort and limit. WHERE comes before ORDER BY.",
+      "skeleton": "SELECT name, price\nFROM products\nWHERE category = '____'\nORDER BY ____ DESC\nLIMIT ____;"
+    },
+    {
+      "id": "sort-4",
+      "skill": "sort",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Runners-up",
+      "prompt": "Show the 2nd, 3rd and 4th most expensive products (skip the single most expensive one): name and price, most expensive first.",
+      "solution": "SELECT name, price FROM products ORDER BY price DESC LIMIT 3 OFFSET 1;",
+      "ordered": true,
+      "level": 3,
+      "nudge": "Sort as usual, then skip one row before keeping three. There's a keyword for skipping.",
+      "skeleton": "SELECT name, price\nFROM products\nORDER BY price DESC\nLIMIT ____ OFFSET ____;"
+    },
+    {
+      "id": "sort-A",
+      "skill": "sort",
+      "phase": "test",
+      "type": "sql",
+      "title": "Newest sign-ups",
+      "prompt": "Show the 3 customers who signed up most recently: name and signup_date, newest first.",
+      "solution": "SELECT name, signup_date FROM customers ORDER BY signup_date DESC LIMIT 3;",
+      "ordered": true,
+      "form": "A"
+    },
+    {
+      "id": "sort-B",
+      "skill": "sort",
+      "phase": "test",
+      "type": "sql",
+      "title": "Earliest sign-ups",
+      "prompt": "Show the 4 customers who signed up first: name and signup_date, earliest first.",
+      "solution": "SELECT name, signup_date FROM customers ORDER BY signup_date ASC LIMIT 4;",
+      "ordered": true,
+      "form": "B"
+    },
+    {
+      "id": "aggregate-1",
+      "skill": "aggregate",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Delivered count",
+      "prompt": "How many orders have the status 'delivered'? Return a single number.",
+      "solution": "SELECT COUNT(*) FROM orders WHERE status = 'delivered';",
+      "level": 1,
+      "nudge": "Keep only the delivered rows in orders, then count what's left.",
+      "skeleton": "SELECT ____(*)\nFROM orders\nWHERE status = '____';"
+    },
+    {
+      "id": "aggregate-2",
+      "skill": "aggregate",
+      "phase": "practice",
+      "type": "sql",
+      "title": "How many books?",
+      "prompt": "How many products are in the 'Books' category? Return a single number.",
+      "solution": "SELECT COUNT(*) FROM products WHERE category = 'Books';",
+      "level": 1,
+      "nudge": "Products table. Filter to one category, then count.",
+      "skeleton": "SELECT COUNT(*)\nFROM products\nWHERE ____ = '____';"
+    },
+    {
+      "id": "aggregate-3",
+      "skill": "aggregate",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Average gadget price",
+      "prompt": "What is the average price of products in the 'Electronics' category? Return a single number.",
+      "solution": "SELECT AVG(price) FROM products WHERE category = 'Electronics';",
+      "level": 2,
+      "nudge": "Not a count this time: you want the average of the price column, for one category.",
+      "skeleton": "SELECT ____(price)\nFROM products\nWHERE category = '____';"
+    },
+    {
+      "id": "aggregate-4",
+      "skill": "aggregate",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Active customers",
+      "prompt": "How many different customers have placed at least one order? Return a single number.",
+      "solution": "SELECT COUNT(DISTINCT customer_id) FROM orders;",
+      "level": 3,
+      "nudge": "The orders table has a customer_id on every order, but the same customer appears many times. Count each one once.",
+      "skeleton": "SELECT COUNT(____ customer_id)\nFROM orders;"
+    },
+    {
+      "id": "aggregate-A",
+      "skill": "aggregate",
+      "phase": "test",
+      "type": "sql",
+      "title": "Mumbai customers",
+      "prompt": "How many customers live in Mumbai? Return a single number.",
+      "solution": "SELECT COUNT(*) FROM customers WHERE city = 'Mumbai';",
+      "form": "A"
+    },
+    {
+      "id": "aggregate-B",
+      "skill": "aggregate",
+      "phase": "test",
+      "type": "sql",
+      "title": "Average quantity",
+      "prompt": "What is the average quantity across all rows in order_items? Return a single number.",
+      "solution": "SELECT AVG(quantity) FROM order_items;",
+      "form": "B"
+    },
+    {
+      "id": "group-1",
+      "skill": "group",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Products per category",
+      "prompt": "For each product category, how many products are there? Show the category and the count.",
+      "solution": "SELECT category, COUNT(*) FROM products GROUP BY category;",
+      "level": 1,
+      "nudge": "One result row per category, not one per product.",
+      "skeleton": "SELECT ____, COUNT(*)\nFROM products\nGROUP BY ____;"
+    },
+    {
+      "id": "group-2",
+      "skill": "group",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Orders per status",
+      "prompt": "For each order status, how many orders are there? Show the status and the count.",
+      "solution": "SELECT status, COUNT(*) FROM orders GROUP BY status;",
+      "level": 1,
+      "nudge": "Orders table. One row per status value.",
+      "skeleton": "SELECT status, ____(*)\nFROM orders\nGROUP BY ____;"
+    },
+    {
+      "id": "group-3",
+      "skill": "group",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Average price per category",
+      "prompt": "For each category, what is the average product price? Show the category and the average.",
+      "solution": "SELECT category, AVG(price) FROM products GROUP BY category;",
+      "level": 2,
+      "nudge": "Group like before, but average the price inside each group instead of counting.",
+      "skeleton": "SELECT category, ____(price)\nFROM products\nGROUP BY ____;"
+    },
+    {
+      "id": "group-4",
+      "skill": "group",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Price range per category",
+      "prompt": "For each category, show the category, its cheapest price and its most expensive price.",
+      "solution": "SELECT category, MIN(price), MAX(price) FROM products GROUP BY category;",
+      "level": 3,
+      "nudge": "Three columns: the category, then two different aggregates of price.",
+      "skeleton": "SELECT category, ____(price), ____(price)\nFROM products\nGROUP BY category;"
+    },
+    {
+      "id": "group-A",
+      "skill": "group",
+      "phase": "test",
+      "type": "sql",
+      "title": "Customers per city",
+      "prompt": "For each city, how many customers live there? Show the city and the count.",
+      "solution": "SELECT city, COUNT(*) FROM customers GROUP BY city;",
+      "form": "A"
+    },
+    {
+      "id": "group-B",
+      "skill": "group",
+      "phase": "test",
+      "type": "sql",
+      "title": "Orders per customer",
+      "prompt": "For each customer_id in the orders table, how many orders did they place? Show the customer_id and the count.",
+      "solution": "SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id;",
+      "form": "B"
+    },
+    {
+      "id": "join-1",
+      "skill": "join",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Who cancelled?",
+      "prompt": "List the order id and the customer's name for every order with status 'cancelled'.",
+      "solution": "SELECT orders.id, customers.name FROM orders JOIN customers ON customers.id = orders.customer_id WHERE orders.status = 'cancelled';",
+      "level": 1,
+      "nudge": "The status is in orders, the name is in customers. orders.customer_id points at customers.id.",
+      "skeleton": "SELECT orders.id, customers.____\nFROM orders\nJOIN customers ON customers.id = orders.____\nWHERE orders.status = '____';"
+    },
+    {
+      "id": "join-2",
+      "skill": "join",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Late-November orders",
+      "prompt": "For every order placed on or after 2026-11-25, show the order id, the order_date and the customer's city.",
+      "solution": "SELECT orders.id, orders.order_date, customers.city FROM orders JOIN customers ON customers.id = orders.customer_id WHERE orders.order_date >= '2026-11-25';",
+      "level": 1,
+      "nudge": "The date is in orders; the city is in customers. Join them, then filter on the date.",
+      "skeleton": "SELECT orders.id, orders.order_date, customers.____\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nWHERE orders.order_date >= '____';"
+    },
+    {
+      "id": "join-3",
+      "skill": "join",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Books in baskets",
+      "prompt": "For every order item whose product is in the 'Books' category, show the order_id, the product name and the quantity.",
+      "solution": "SELECT order_items.order_id, products.name, order_items.quantity FROM order_items JOIN products ON products.id = order_items.product_id WHERE products.category = 'Books';",
+      "level": 2,
+      "nudge": "order_items only has product_id. Join products to get the name and the category.",
+      "skeleton": "SELECT order_items.order_id, products.____, order_items.quantity\nFROM order_items\nJOIN products ON products.id = order_items.____\nWHERE products.category = '____';"
+    },
+    {
+      "id": "join-4",
+      "skill": "join",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Who bought the pods?",
+      "prompt": "List the names of customers who have bought 'Noise Pods X2' at least once. Each name only once.",
+      "solution": "SELECT DISTINCT customers.name FROM customers JOIN orders ON orders.customer_id = customers.id JOIN order_items ON order_items.order_id = orders.id JOIN products ON products.id = order_items.product_id WHERE products.name = 'Noise Pods X2';",
+      "level": 3,
+      "nudge": "You need to walk customers → orders → order_items → products. Someone who bought it twice should appear once.",
+      "skeleton": "SELECT ____ customers.name\nFROM customers\nJOIN orders ON orders.customer_id = customers.id\nJOIN order_items ON order_items.order_id = orders.____\nJOIN products ON products.id = order_items.product_id\nWHERE products.name = '____';"
+    },
+    {
+      "id": "join-A",
+      "skill": "join",
+      "phase": "test",
+      "type": "sql",
+      "title": "Inside order #42",
+      "prompt": "List the product name and quantity for every item in order number 42.",
+      "solution": "SELECT products.name, order_items.quantity FROM order_items JOIN products ON products.id = order_items.product_id WHERE order_items.order_id = 42;",
+      "form": "A"
+    },
+    {
+      "id": "join-B",
+      "skill": "join",
+      "phase": "test",
+      "type": "sql",
+      "title": "Jaipur orders",
+      "prompt": "List the order id and the customer's name for every order placed by a customer who lives in Jaipur.",
+      "solution": "SELECT orders.id, customers.name FROM orders JOIN customers ON customers.id = orders.customer_id WHERE customers.city = 'Jaipur';",
+      "form": "B"
+    },
+    {
+      "id": "join_group-1",
+      "skill": "join_group",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Orders per city",
+      "prompt": "For each customer city, how many orders were placed? Show the city and the number of orders.",
+      "solution": "SELECT customers.city, COUNT(*) FROM orders JOIN customers ON customers.id = orders.customer_id GROUP BY customers.city;",
+      "level": 1,
+      "nudge": "Orders don't know the city: join customers, then group by city.",
+      "skeleton": "SELECT customers.city, COUNT(*)\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nGROUP BY ____;"
+    },
+    {
+      "id": "join_group-2",
+      "skill": "join_group",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Units per category",
+      "prompt": "For each product category, how many units were sold in total (sum of quantity)? Show the category and the total.",
+      "solution": "SELECT products.category, SUM(order_items.quantity) FROM order_items JOIN products ON products.id = order_items.product_id GROUP BY products.category;",
+      "level": 2,
+      "nudge": "Quantity is in order_items; category is in products. Join, group by category, add up quantity.",
+      "skeleton": "SELECT products.category, ____(order_items.quantity)\nFROM order_items\nJOIN products ON products.id = order_items.product_id\nGROUP BY products.____;"
+    },
+    {
+      "id": "join_group-3",
+      "skill": "join_group",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Repeat buyers in Q3",
+      "prompt": "Which customers placed more than 2 orders between 2026-07-01 and 2026-09-30 (inclusive)? Show the customer's name and how many orders they placed in that period.",
+      "solution": "SELECT customers.name, COUNT(*) FROM orders JOIN customers ON customers.id = orders.customer_id WHERE orders.order_date >= '2026-07-01' AND orders.order_date <= '2026-09-30' GROUP BY customers.id, customers.name HAVING COUNT(*) > 2;",
+      "level": 3,
+      "nudge": "Three steps: keep only Q3 orders, group by customer, keep only groups with more than 2.",
+      "skeleton": "SELECT customers.name, COUNT(*)\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nWHERE orders.order_date >= '____' AND orders.order_date <= '____'\nGROUP BY customers.id, customers.name\nHAVING ____ > ____;"
+    },
+    {
+      "id": "join_group-4",
+      "skill": "join_group",
+      "phase": "practice",
+      "type": "sql",
+      "title": "Revenue per category",
+      "prompt": "For each product category, what is the total revenue (quantity × price, added up)? Show the category and the revenue, but only categories with revenue above 160000.",
+      "solution": "SELECT products.category, SUM(order_items.quantity * products.price) FROM order_items JOIN products ON products.id = order_items.product_id GROUP BY products.category HAVING SUM(order_items.quantity * products.price) > 160000;",
+      "level": 3,
+      "nudge": "Multiply quantity by price for each item, sum it per category, then filter the groups.",
+      "skeleton": "SELECT products.category, SUM(order_items.quantity * products.____)\nFROM order_items\nJOIN products ON products.id = order_items.product_id\nGROUP BY products.category\nHAVING SUM(____) > ____;"
+    },
+    {
+      "id": "join_group-A",
+      "skill": "join_group",
+      "phase": "test",
+      "type": "sql",
+      "title": "Best sellers in Q2",
+      "prompt": "Which products sold more than 10 units in total between 2026-04-01 and 2026-06-30 (inclusive)? Show the product name and the total units sold in that period.",
+      "solution": "SELECT products.name, SUM(order_items.quantity) FROM order_items JOIN orders ON orders.id = order_items.order_id JOIN products ON products.id = order_items.product_id WHERE orders.order_date >= '2026-04-01' AND orders.order_date <= '2026-06-30' GROUP BY products.id, products.name HAVING SUM(order_items.quantity) > 10;",
+      "form": "A"
+    },
+    {
+      "id": "join_group-B",
+      "skill": "join_group",
+      "phase": "test",
+      "type": "sql",
+      "title": "Popular products",
+      "prompt": "Which products appear in more than 15 different orders? Show the product name and the number of orders it appears in.",
+      "solution": "SELECT products.name, COUNT(DISTINCT order_items.order_id) FROM order_items JOIN products ON products.id = order_items.product_id GROUP BY products.id, products.name HAVING COUNT(DISTINCT order_items.order_id) > 15;",
+      "form": "B"
+    }
+  ]
+}

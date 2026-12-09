@@ -1,0 +1,53 @@
+{
+  "id": "video-editing-basics",
+  "title": "Video editing basics",
+  "subtitle": "Frames, ratios, resolution, shutter",
+  "description": "The numbers every editor uses daily: frame maths, aspect ratios, resolutions and the 180° shutter rule. An example of a non-SQL topic.",
+  "skills": [
+    {
+      "id": "frames",
+      "label": "Frame maths",
+      "concept": "Frame rate (fps) is frames per second. Frames = seconds × fps, and seconds = frames ÷ fps.",
+      "example": "A 3-second clip at 50 fps has 3 × 50 = 150 frames."
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect ratios",
+      "concept": "An aspect ratio is width : height. 16:9 is landscape (YouTube, TV); 9:16 is the same shape turned vertical (Reels, Shorts, TikTok). To find a missing side, scale both numbers by the same factor.",
+      "example": "A 4:3 frame that is 1200 px wide is 1200 ÷ 4 × 3 = 900 px tall."
+    },
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "concept": "Resolution is pixel width × height. 720p = 1280×720, 1080p = 1920×1080, 1440p = 2560×1440, 4K UHD = 3840×2160. Doubling both width and height gives 4× the pixels.",
+      "example": "1280×720 → 2560×1440 doubles each side, so it has 4× the pixels."
+    },
+    {
+      "id": "shutter",
+      "label": "180° shutter rule",
+      "concept": "For natural motion blur, set shutter speed to about 1 / (2 × frame rate). Cameras round to the nearest available setting.",
+      "example": "At 50 fps the rule gives 1/100 s."
+    }
+  ],
+  "questions": [
+    { "id": "frames-1", "skill": "frames", "phase": "practice", "level": 1, "type": "text", "title": "Count the frames", "prompt": "A clip runs for 4 seconds at 25 fps. How many frames is it?", "numeric": { "value": 100 }, "nudge": "You know the seconds and the frames per second. Which operation joins them?", "skeleton": "frames = 4 × ___", "explanation": "4 seconds × 25 frames per second = 100 frames." },
+    { "id": "frames-2", "skill": "frames", "phase": "practice", "level": 2, "type": "text", "title": "How long is it?", "prompt": "A shot is 450 frames long at 30 fps. How many seconds is it?", "numeric": { "value": 15 }, "nudge": "This time you have frames and want seconds — the opposite direction.", "skeleton": "seconds = 450 ÷ ___", "explanation": "450 frames ÷ 30 fps = 15 seconds." },
+    { "id": "frames-A", "skill": "frames", "phase": "test", "form": "A", "type": "text", "title": "Ten seconds of film", "prompt": "How many frames are in 10 seconds of footage at 24 fps?", "numeric": { "value": 240 } },
+    { "id": "frames-B", "skill": "frames", "phase": "test", "form": "B", "type": "text", "title": "Frames to seconds", "prompt": "A clip is 375 frames long at 25 fps. How many seconds is it?", "numeric": { "value": 15 } },
+
+    { "id": "aspect-1", "skill": "aspect", "phase": "practice", "level": 1, "type": "choice", "title": "Vertical video", "prompt": "Which aspect ratio is the standard for Instagram Reels and YouTube Shorts?", "options": ["16:9", "9:16", "4:5", "1:1"], "answer": 1, "nudge": "These are watched on a phone held upright, so height is bigger than width.", "explanation": "9:16 is 16:9 turned on its side: tall and narrow." },
+    { "id": "aspect-2", "skill": "aspect", "phase": "practice", "level": 2, "type": "text", "title": "Missing height", "prompt": "A 9:16 vertical video is 1080 pixels wide. How many pixels tall is it?", "numeric": { "value": 1920 }, "nudge": "Width goes with the 9, height with the 16. Find how many pixels one '9' unit is.", "skeleton": "height = 1080 ÷ 9 × ___", "explanation": "1080 ÷ 9 = 120 per unit; 120 × 16 = 1920." },
+    { "id": "aspect-A", "skill": "aspect", "phase": "test", "form": "A", "type": "choice", "title": "Widescreen", "prompt": "Which aspect ratio is standard for a regular landscape YouTube video?", "options": ["9:16", "1:1", "16:9", "4:3"], "answer": 2 },
+    { "id": "aspect-B", "skill": "aspect", "phase": "test", "form": "B", "type": "text", "title": "Missing width", "prompt": "A 16:9 video is 1080 pixels tall. How many pixels wide is it?", "numeric": { "value": 1920 } },
+
+    { "id": "resolution-1", "skill": "resolution", "phase": "practice", "level": 1, "type": "choice", "title": "Which one is 4K?", "prompt": "Which resolution is 4K UHD?", "options": ["1920 × 1080", "2560 × 1440", "3840 × 2160", "7680 × 4320"], "answer": 2, "nudge": "4K means roughly 4,000 pixels across.", "explanation": "4K UHD is 3840 × 2160 — twice 1080p in each direction." },
+    { "id": "resolution-2", "skill": "resolution", "phase": "practice", "level": 2, "type": "text", "title": "How many times more?", "prompt": "How many times more pixels does 4K UHD (3840×2160) have than 1080p (1920×1080)?", "numeric": { "value": 4 }, "nudge": "Compare the widths, then the heights. What happens when both grow?", "skeleton": "(3840 ÷ 1920) × (2160 ÷ ___) = ?", "explanation": "Width ×2 and height ×2, so 2 × 2 = 4 times the pixels." },
+    { "id": "resolution-A", "skill": "resolution", "phase": "test", "form": "A", "type": "choice", "title": "Full HD", "prompt": "Which resolution is called 1080p (Full HD)?", "options": ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], "answer": 1 },
+    { "id": "resolution-B", "skill": "resolution", "phase": "test", "form": "B", "type": "text", "title": "1440p width", "prompt": "A 16:9 video at 1440p is 1440 pixels tall. How many pixels wide is it?", "numeric": { "value": 2560 } },
+
+    { "id": "shutter-1", "skill": "shutter", "phase": "practice", "level": 1, "type": "text", "title": "Shutter at 24 fps", "prompt": "Using the 180° shutter rule at 24 fps, the shutter speed is 1/___ of a second. Type the number.", "numeric": { "value": 48, "tolerance": 2 }, "nudge": "The rule doubles something. What do you double?", "skeleton": "1 / (2 × ___)", "explanation": "2 × 24 = 48, so 1/48 s (most cameras use 1/50)." },
+    { "id": "shutter-2", "skill": "shutter", "phase": "practice", "level": 2, "type": "choice", "title": "Slow motion", "prompt": "You shoot at 60 fps for slow motion. Which shutter speed follows the 180° rule?", "options": ["1/30", "1/60", "1/120", "1/240"], "answer": 2, "nudge": "Apply the same rule: double the frame rate.", "explanation": "2 × 60 = 120, so 1/120 s." },
+    { "id": "shutter-A", "skill": "shutter", "phase": "test", "form": "A", "type": "text", "title": "Shutter at 30 fps", "prompt": "Using the 180° shutter rule at 30 fps, the shutter speed is 1/___ of a second. Type the number.", "numeric": { "value": 60 } },
+    { "id": "shutter-B", "skill": "shutter", "phase": "test", "form": "B", "type": "choice", "title": "Shutter at 25 fps", "prompt": "At 25 fps, which shutter speed follows the 180° rule?", "options": ["1/25", "1/50", "1/100", "1/200"], "answer": 1 }
+  ]
+}

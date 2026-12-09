@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CREATOR OS — The Lazy Genius "late-night edit bay" palette,
+   taken from thelazygenius.one.
+============================================================ */
+
+:root {
+  --bg: #0b0707;
+  --bg-2: #110a09;
+  --surface: #160d0c;
+  --surface-2: #201311;
+  --line: rgb(241 233 225 / 0.1);
+  --line-strong: rgb(241 233 225 / 0.2);
+
+  --fg: #f1e9e1;
+  --fg-dim: #b9aba0;
+  --fg-muted: #8d7d74;
+
+  --crimson: #d6301f;
+  --ember: #ff6a4d;
+  --tungsten: #ffb070;
+  --phosphor: #bfe8ec;
+  --ok: #7fd49a;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-muted: var(--fg-muted);
+  --color-crimson: var(--crimson);
+  --color-ember: var(--ember);
+  --color-tungsten: var(--tungsten);
+  --color-phosphor: var(--phosphor);
+  --color-ok: var(--ok);
+
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-brand: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgb(214 48 31 / 0.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(255 176 112 / 0.06), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Highlighted word: Instrument Serif italic, as on the site. */
+.hl {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  -webkit-text-stroke: 0.018em currentColor;
+  paint-order: stroke fill;
+  letter-spacing: 0;
+  padding-inline: 0 0.04em;
+}
+
+::selection {
+  background: var(--crimson);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tungsten);
+  outline-offset: 3px;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.card {
+  background: linear-gradient(180deg, rgb(32 19 17 / 0.7), rgb(22 13 12 / 0.7));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.25s var(--ease-out);
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  background: rgb(241 233 225 / 0.04);
+}
+.btn:hover:not(:disabled) {
+  background: rgb(241 233 225 / 0.09);
+  border-color: rgb(241 233 225 / 0.3);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--crimson);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 106 77 / 0.3), 0 10px 30px -10px rgb(214 48 31 / 0.7);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--ember);
+  border-color: transparent;
+}
+
+.input {
+  width: 100%;
+  background: rgb(11 7 7 / 0.6);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.875rem;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input:focus {
+  border-color: var(--tungsten);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  border: 1px solid var(--line);
+}
+
+.seg {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgb(11 7 7 / 0.5);
+}
+.seg button {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--fg-dim);
+  transition: all 0.25s var(--ease-out);
+}
+.seg button[data-on="true"] {
+  background: var(--surface-2);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.3;
+  }
+}
+.pulse {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.7s var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+
+@keyframes xp-pop {
+  0% { opacity: 0; transform: translate(-50%, 20px) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, 0) scale(1.1); }
+  70% { opacity: 1; transform: translate(-50%, -20px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -60px) scale(0.95); }
+}
+.xp-pop {
+  animation: xp-pop 1.6s var(--ease-out) forwards;
+  text-shadow: 0 0 30px rgb(255 176 112 / 0.6);
+}
+@keyframes burst {
+  0% { box-shadow: 0 0 0 0 rgb(127 212 154 / 0.6); transform: scale(0.6); }
+  60% { transform: scale(1.12); }
+  100% { box-shadow: 0 0 0 22px rgb(127 212 154 / 0); transform: scale(1); }
+}
+.burst {
+  animation: burst 0.8s var(--ease-out) both;
+}
+kbd.chip {
+  padding: 0.05rem 0.4rem;
+}
